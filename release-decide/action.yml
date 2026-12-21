@@ -57,11 +57,12 @@ runs:
         persist-credentials: false
         token: ${{ inputs.github-token }}
 
+    # プラグイン（commit-analyzer 14・release-notes-generator 15）の engines が node >=26.13
     - uses: actions/setup-node@v7
       with:
-        node-version: 24
+        node-version: 26
 
-    # semantic-release 本体は入れない（.npmrc の legacy-peer-deps。プラグインの peer に引かれて 250 個増える）
+    # semantic-release 本体（プラグインの peer の @semantic-release/core）は入れない（.npmrc の legacy-peer-deps。プラグインは import しない）
     - shell: bash
       run: npm ci --prefix "$GITHUB_ACTION_PATH" --ignore-scripts --no-audit --no-fund
 
