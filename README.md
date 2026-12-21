@@ -97,7 +97,7 @@ jobs:
 - **定期便だけ**ならタイマーを置かない。**手動だけ**なら `workflow_dispatch` だけにする（仕組みは同じで、きっかけだけ絞る）
 - 判定は軽いジョブ（ubuntu・1 分弱）に分け、重いビルドは出すときだけ起こす
 - **判定は専用のジョブに置く。** action は中で `actions/checkout`（`clean: true` なので、それまでの成果物と未コミットの変更が消える）と
-  `actions/setup-node`（以後の step の node の版も 24 に替わる）を行う
+  `actions/setup-node`（以後の step の node の版も 26 に替わる）を行う
 
 ### モノレポの 1 部品だけを版付けする
 

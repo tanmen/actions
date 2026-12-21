@@ -3,11 +3,11 @@
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=22"
+    "node": ">=26.13"
   },
   "dependencies": {
-    "@semantic-release/commit-analyzer": "13.0.1",
-    "@semantic-release/release-notes-generator": "14.1.1",
-    "conventional-changelog-conventionalcommits": "9.3.1"
+    "@semantic-release/commit-analyzer": "14.0.0",
+    "@semantic-release/release-notes-generator": "15.0.1",
+    "conventional-changelog-conventionalcommits": "10.4.1"
   }
 }

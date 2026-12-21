@@ -245,6 +245,16 @@ describe("ノート", () => {
     }
     assert.doesNotMatch(result.notes, /closes/i);
   });
+
+  it("複数行の BREAKING CHANGE の注記は、2 行目からを箇条の続きとして 2 字下げる（conventionalcommits 10 から。9 までは字下げせず箇条が切れていた）", async () => {
+    const r = repo(["feat: 最初", { tag: "v0.1.0" }, "feat!: 形を変える (#9)\n\nBREAKING CHANGE: 古い版からは自動で更新できない。\n配布ページから取り直してもらう。"]);
+    const result = await run(r);
+    assert.equal(result.version, "1.0.0");
+    const lines = result.notes.split("\n");
+    const note = lines.indexOf("* 古い版からは自動で更新できない。");
+    assert.ok(note > 0, result.notes);
+    assert.equal(lines[note + 1], "  配布ページから取り直してもらう。", result.notes);
+  });
 });
 
 describe("paths", () => {

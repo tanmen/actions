@@ -23,7 +23,7 @@ jobs:
 
       - uses: actions/setup-node@v7
         with:
-          node-version: 24
+          node-version: 26 # release-decide/action.yml と同じ版
 
       - run: npm ci --prefix release-decide --ignore-scripts --no-audit --no-fund
 
